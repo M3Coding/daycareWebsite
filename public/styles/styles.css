@@ -458,9 +458,11 @@ img.facebook:hover {
 .showcase-right .carousel-3d-wrapper {
     margin-top: 90px;
 }
-/* Red Ribbon Week: show whole photo (no cropping) inside the same-size frame */
+/* Red Ribbon Week: show whole photo (no cropping) inside the same-size frame,
+   with no dark box or shadow around the empty space */
 .showcase-right .carousel-3d-slide {
-    background: #1a1a1a;
+    background: transparent;
+    box-shadow: none;
 }
 .showcase-right .carousel-3d-slide img {
     object-fit: contain;
