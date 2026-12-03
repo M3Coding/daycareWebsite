@@ -1,0 +1,444 @@
+/* =====================================================================
+   MODERN THEME  — Children's Keeper Learning Center
+   ---------------------------------------------------------------------
+   Every rule is scoped under body.theme-modern, so this file does
+   nothing unless the switch in views/partials/header.ejs is on.
+   To go back to the original look: set useModernTheme = false there.
+   ===================================================================== */
+
+.theme-modern {
+  --ink: #2b2d42;
+  --ink-soft: #5c5f77;
+  --cream: #fff9f0;
+  --paper: #ffffff;
+  --purple: #6c4ce0;
+  --blue: #2f80ed;
+  --sun: #ffc845;
+  --coral: #ff7a6b;
+  --mint: #3cc9a4;
+  --lavender: #f1ecff;
+  --radius: 22px;
+  --shadow: 0 10px 30px rgba(43, 45, 66, 0.10);
+  --shadow-lift: 0 18px 40px rgba(43, 45, 66, 0.16);
+  --brand-gradient: linear-gradient(120deg, #6c4ce0 0%, #2f80ed 100%);
+
+  font-family: 'Nunito', 'Poppins', sans-serif;
+  color: var(--ink);
+  background-color: var(--cream);
+  /* soft "confetti" dots, like a classroom rug */
+  background-image:
+    radial-gradient(circle at 20px 20px, rgba(255, 200, 69, 0.18) 4px, transparent 5px),
+    radial-gradient(circle at 70px 60px, rgba(60, 201, 164, 0.14) 4px, transparent 5px),
+    radial-gradient(circle at 110px 15px, rgba(255, 122, 107, 0.14) 3px, transparent 4px);
+  background-size: 140px 90px;
+}
+
+.theme-modern h1,
+.theme-modern h2,
+.theme-modern h3,
+.theme-modern h4,
+.theme-modern h5 {
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.2px;
+}
+
+.theme-modern a { color: var(--purple); }
+.theme-modern a:hover { color: var(--blue); text-decoration: none; }
+
+.theme-modern :focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Section headings get a playful crayon underline */
+.theme-modern .announcements-section .video-carousel-title h2,
+.theme-modern .feature-heading,
+.theme-modern #mission h2,
+.theme-modern .showcase-left h2,
+.theme-modern .showcase-right h2,
+.theme-modern .career-details h2 {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  padding-bottom: 10px;
+}
+.theme-modern .feature-heading::after,
+.theme-modern #mission h2::after,
+.theme-modern .showcase-left h2::after,
+.theme-modern .showcase-right h2::after,
+.theme-modern .career-details h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 70px;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--sun), var(--coral), var(--mint));
+}
+
+/* ---------------- Header & navigation ---------------- */
+.theme-modern .header-div {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(43, 45, 66, 0.08);
+}
+.theme-modern .header-container {
+  background: transparent;
+  padding: 6px 16px 0;
+}
+.theme-modern header > div > img { width: 86px; }
+
+.theme-modern .navbar-container div { background: transparent; }
+.theme-modern .navbar-container > div {
+  padding: 6px 16px 12px;
+  border-top: 1px solid rgba(43, 45, 66, 0.06);
+}
+.theme-modern .navbar-links,
+.theme-modern .navbar-auth-links {
+  margin: 0;
+  gap: 6px;
+  align-items: center;
+}
+.theme-modern .navbar-links a,
+.theme-modern .navbar-auth-links a {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.theme-modern .navbar-links a:hover,
+.theme-modern .navbar-auth-links a:hover {
+  background: var(--lavender);
+  color: var(--purple);
+}
+/* "Enroll" stands out as the main call to action */
+.theme-modern .navbar-links a[onclick*="enrollForm"] {
+  background: var(--sun);
+  color: var(--ink);
+  box-shadow: 0 4px 0 #e0a82a;
+}
+.theme-modern .navbar-links a[onclick*="enrollForm"]:hover {
+  transform: translateY(-2px);
+  background: #ffd36b;
+}
+.theme-modern .navbar-auth-links a[href="/registration"] {
+  background: var(--brand-gradient);
+  color: #fff;
+}
+
+/* ---------------- Layout ---------------- */
+.theme-modern .main-container {
+  gap: 56px;
+  padding-bottom: 60px;
+}
+
+/* ---------------- Home hero (welcome video) ---------------- */
+.theme-modern .welcome:has(> .welcome-image) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 0 0 48px 48px;
+}
+/* keep the video inside the hero instead of behind the whole page */
+.theme-modern .main-container > .welcome video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  z-index: -1;
+}
+.theme-modern .welcome:has(> .welcome-image)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(43, 25, 110, 0.55) 0%, rgba(47, 128, 237, 0.35) 100%);
+}
+.theme-modern .welcome > div { background: transparent; }
+.theme-modern .welcome .welcome-image { padding: 0; }
+.theme-modern .welcome-message {
+  padding: 90px 20px 10px;
+}
+.theme-modern .welcome-message h1 {
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  text-align: center;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+  max-width: 900px;
+}
+.theme-modern .welcome-text {
+  margin: 20px auto 70px;
+  max-width: 1050px;
+  width: calc(100% - 32px);
+  gap: 32px;
+  padding: 28px !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
+}
+.theme-modern .welcome-text .welcome-para {
+  color: var(--ink);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: left;
+}
+.theme-modern .welcome-text .image-column img {
+  border-radius: 18px;
+  transform: rotate(-2deg);
+  box-shadow: var(--shadow);
+}
+
+/* ---------------- Announcements carousel ---------------- */
+.theme-modern .announcements-section {
+  color: var(--ink);
+}
+.theme-modern .video-carousel-title h2 { color: var(--ink); }
+.theme-modern .video-carousel-slide {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
+}
+/* styles.css pads the bottom of every div in .main-container; the
+   carousels' boxes shouldn't get that (it shows as a white strip) */
+.theme-modern .video-carousel,
+.theme-modern .video-carousel-track,
+.theme-modern .video-carousel-slide,
+.theme-modern .carousel-3d-wrapper,
+.theme-modern .carousel-3d-track,
+.theme-modern .carousel-3d-slide,
+.theme-modern .feature-media {
+  padding-bottom: 0;
+}
+.theme-modern .video-carousel-btn,
+.theme-modern .carousel-3d-btn {
+  background: #fff;
+  color: var(--purple);
+  width: 46px;
+  height: 46px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.theme-modern .video-carousel-btn:hover,
+.theme-modern .carousel-3d-btn:hover {
+  background: var(--purple);
+  color: #fff;
+}
+.theme-modern .video-carousel-btn:hover { transform: translateY(-50%) scale(1.08); }
+.theme-modern .carousel-3d-btn:hover { transform: translateY(-50%) scale(1.08); }
+.theme-modern .video-carousel-dot { background: rgba(108, 76, 224, 0.25); }
+.theme-modern .video-carousel-dot.is-active {
+  background: var(--purple);
+  width: 28px;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.theme-modern .video-carousel-desc,
+.theme-modern .feature-desc {
+  background: var(--paper);
+  color: var(--ink-soft);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  border-left: 6px solid var(--sun);
+  text-align: left;
+  line-height: 1.6;
+}
+
+/* ---------------- Feature section ---------------- */
+.theme-modern .feature-section { color: var(--ink); }
+.theme-modern .feature-card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+.theme-modern .feature-media { border-radius: 16px; }
+.theme-modern .feature-card .feature-desc {
+  box-shadow: none;
+  border-left-color: var(--mint);
+  background: #f7fbfa;
+}
+
+/* ---------------- Mission ---------------- */
+.theme-modern .mission {
+  opacity: 1;
+  width: min(1100px, calc(100% - 32px));
+  padding: 56px 40px;
+  border-radius: 32px;
+  background: var(--lavender);
+  box-shadow: var(--shadow);
+}
+.theme-modern #mission h2 { color: var(--ink); }
+.theme-modern #mission p {
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: left;
+}
+.theme-modern .mission .image-column img {
+  border-radius: 24px;
+  transform: rotate(2deg);
+  box-shadow: var(--shadow-lift);
+}
+
+/* ---------------- Community Partners / Red Ribbon Week ---------------- */
+.theme-modern .showcase-section {
+  width: min(1300px, calc(100% - 32px));
+  gap: 28px;
+}
+.theme-modern .showcase-left,
+.theme-modern .showcase-right {
+  background: var(--paper);
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+  padding: 36px 20px 120px;
+}
+.theme-modern .showcase-left { border-top: 8px solid var(--mint); }
+.theme-modern .showcase-right { border-top: 8px solid var(--coral); }
+.theme-modern .showcase-left h2,
+.theme-modern .showcase-right h2 { color: var(--ink); }
+.theme-modern .carousel-3d-slide { border-radius: var(--radius); }
+.theme-modern .carousel-3d-slide img { border-radius: var(--radius); }
+.theme-modern .showcase-right .carousel-3d-slide img { border-radius: 0; }
+
+/* ---------------- Contact ---------------- */
+.theme-modern .contact {
+  opacity: 1;
+  width: min(1200px, calc(100% - 32px));
+  border-radius: 36px;
+  background: var(--brand-gradient);
+  box-shadow: var(--shadow-lift);
+  padding: 20px 24px 10px;
+}
+.theme-modern .contact > h2 {
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+.theme-modern .contact-info {
+  gap: 24px;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.theme-modern .card {
+  width: auto;
+  flex: 1 1 260px;
+  max-width: 340px;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.theme-modern .card img { border-radius: 0; }
+.theme-modern .card .container { padding: 16px 20px 22px; }
+.theme-modern .card h4 a,
+.theme-modern .contact div a {
+  color: var(--purple);
+  text-decoration: none;
+}
+.theme-modern .card p { color: var(--ink-soft); line-height: 1.6; }
+
+/* ---------------- Staff page ---------------- */
+.theme-modern .staff-container { gap: 28px; }
+.theme-modern .card1 {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.theme-modern .card1:hover { box-shadow: var(--shadow-lift); }
+.theme-modern .staff-container img { border-radius: 0; }
+.theme-modern .card1 .container { padding: 14px 16px; }
+.theme-modern .card1 h4 { margin-bottom: 4px; }
+.theme-modern .card1 p { color: var(--ink-soft); }
+.theme-modern img[src*="DebraScott"] {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 8px solid #fff;
+  box-shadow: var(--shadow-lift);
+}
+.theme-modern .btn a { color: inherit; text-decoration: none; }
+
+/* ---------------- Careers page ---------------- */
+.theme-modern img.staff-image {
+  height: min(70vh, 700px);
+  border-radius: 0 0 48px 48px;
+}
+.theme-modern .career-details {
+  background: var(--paper);
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+  padding: 40px 32px !important;
+  width: min(800px, calc(100% - 32px));
+}
+.theme-modern .career-details ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.theme-modern .career-details li {
+  background: var(--lavender);
+  color: var(--purple);
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 999px;
+}
+
+/* ---------------- Footer ---------------- */
+.theme-modern .footer-div {
+  margin-top: 0;
+  background: var(--paper);
+  border-top: 6px solid transparent;
+  border-image: linear-gradient(90deg, var(--sun), var(--coral), var(--purple), var(--blue), var(--mint)) 1;
+}
+.theme-modern footer { border-top: 0 !important; }
+.theme-modern footer .nav-link { font-weight: 700; color: var(--ink-soft) !important; }
+.theme-modern footer .nav-link:hover { color: var(--purple) !important; }
+
+/* ---------------- Phones & tablets ---------------- */
+@media (max-width: 768px) {
+  .theme-modern .header-div { position: static; }
+  .theme-modern .navbar-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+  .theme-modern .navbar-links a,
+  .theme-modern .navbar-auth-links a { padding: 6px 12px; }
+
+  .theme-modern .welcome-message { padding-top: 60px; }
+  .theme-modern .welcome-text { padding: 20px !important; margin-bottom: 40px; }
+  .theme-modern .welcome-text .welcome-para,
+  .theme-modern #mission p { text-align: center; }
+
+  .theme-modern .mission { padding: 40px 18px; }
+  .theme-modern .showcase-section { gap: 24px; }
+  .theme-modern .showcase-left,
+  .theme-modern .showcase-right { padding: 28px 12px 90px; }
+  .theme-modern .contact { padding: 16px 12px 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-modern *,
+  .theme-modern *::before,
+  .theme-modern *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
