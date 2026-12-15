@@ -9,7 +9,7 @@
             <p>Ready to join us? Complete the enrollment form below to get started today!
 </p>
         </label>
-        <%= new Date() %>
+        <p class="form-date"><%= new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) %></p>
         <p></p>
             <label for="fname">Parent First Name:
                 <input type="text" placeholder="First Name" />

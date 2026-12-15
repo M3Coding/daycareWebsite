@@ -6,7 +6,7 @@
             <h3>Feedback</h3>
             <p>We value your feedback! Please share your thoughts about our services.</p>
         </label>
-        <%= new Date()%>
+        <p class="form-date"><%= new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) %></p>
         <p></p>
         <label for="name">Name:
             <input type="text" placeholder="Your Name" />

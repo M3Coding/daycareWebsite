@@ -9,7 +9,7 @@
                 <p>147 Cemetery Road, Varnville, SC 29944</p>
 </p>
         </label>
-        <%= new Date()%>
+        <p class="form-date"><%= new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) %></p>
         <p></p>
         <label for="name">Full Name:
             <input type="text" placeholder="Your Name" />
@@ -26,3 +26,19 @@
         <input type="submit" value="Submit Contact" style="width:50%; " />
     </form>
 </div>
+<script>
+  // Close any open pop-up form with the Esc key or by clicking the dimmed backdrop
+  if (!window.__popupCloseReady) {
+    window.__popupCloseReady = true;
+    var popupIds = ["enrollForm", "contactForm", "feedback"];
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      popupIds.forEach(function (id) {
+        document.querySelectorAll("#" + id).forEach(function (el) { el.style.display = "none"; });
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (popupIds.indexOf(e.target.id) !== -1) e.target.style.display = "none";
+    });
+  }
+</script>
