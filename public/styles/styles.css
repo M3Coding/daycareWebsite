@@ -254,6 +254,30 @@ h1{
     object-fit: cover;
     border-radius: 10px;
 }
+/* A slide with a description: whole photo on top, caption underneath */
+.carousel-3d-slide.has-caption {
+    display: flex;
+    flex-direction: column;
+    background: white;
+}
+.carousel-3d-slide.has-caption img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    flex: none;
+    border-radius: 10px 10px 0 0;
+}
+.carousel-3d-slide.has-caption .carousel-3d-caption {
+    flex: 1;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #333;
+    font-size: 1.05em;
+    line-height: 1.5;
+}
 .carousel-3d-btn {
     position: absolute;
     top: 50%;

@@ -311,6 +311,9 @@
 .theme-modern .carousel-3d-slide { border-radius: var(--radius); }
 .theme-modern .carousel-3d-slide img { border-radius: var(--radius); }
 .theme-modern .showcase-right .carousel-3d-slide img { border-radius: 0; }
+.theme-modern .carousel-3d-slide.has-caption { background: var(--lavender); }
+.theme-modern .carousel-3d-slide.has-caption img { border-radius: var(--radius) var(--radius) 0 0; }
+.theme-modern .carousel-3d-caption { color: var(--ink); font-weight: 600; }
 
 /* ---------------- Contact ---------------- */
 .theme-modern .contact {

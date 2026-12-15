@@ -181,11 +181,18 @@
   margin: 0 0 20px;
 }
 
+/* Cards sit side by side (max ~540px each) and center when there's only one */
 .feature-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 24px;
-  align-items: start;
+  align-items: flex-start;
+}
+
+.feature-card {
+  flex: 1 1 320px;
+  max-width: 540px;
 }
 
 .feature-media {
