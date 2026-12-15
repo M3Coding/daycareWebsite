@@ -57,6 +57,31 @@ header > div > img {
     justify-content: flex-end;
     padding-right: 30px;
 }
+/* Login / Register with a "Coming soon" label centered above them */
+.navbar-container .auth-group {
+    flex: 1;
+    display: grid;
+    justify-content: end;   /* group sits on the right like before */
+    justify-items: center;  /* label centered over the two links */
+    padding: 0 30px 0 0;
+    background: transparent;
+}
+.auth-group .navbar-auth-links {
+    flex: none;
+    padding-right: 0;
+    margin: 0;
+}
+.coming-soon {
+    display: inline-block;
+    margin-bottom: 4px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #ffc845;
+    color: #2b2d42;
+    font-size: 0.75em;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
 .navbar-container div {
     background: linear-gradient(to left, #6a11cb, #2575fc) ;
     word-wrap: break-word;
@@ -580,6 +605,12 @@ img.staff-image {
 
   .navbar-spacer {
     display: none;
+  }
+
+  .navbar-container .auth-group {
+    flex: none;
+    justify-content: center;
+    padding: 0;
   }
 
   .navbar-container > div {
